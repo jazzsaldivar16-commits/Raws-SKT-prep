@@ -18,10 +18,17 @@ on:
         description: 'Override CFBundleVersion (leave blank to use project.pbxproj)'
         type: string
         default: ''
+      runner:
+        description: 'macOS runner pool'
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15-intel
 
 jobs:
   build-ios:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 30
 
     steps:
