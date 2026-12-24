@@ -1,0 +1,24 @@
+{
+  "name": "raws-skt-prep",
+  "version": "2.1.0",
+  "private": true,
+  "description": "RAWS SKT Prep (1C8X3 Specialty Knowledge Test) Android app",
+  "scripts": {
+    "sync": "cap sync android",
+    "sync:ios": "cap sync ios",
+    "sync:all": "cap sync",
+    "copy": "cap copy android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

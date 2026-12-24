@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>RAWS SKT Prep</title>
+<meta name="description" content="Study app for the 1C8X3 RAWS Specialty Knowledge Test (SKT).">
+<meta name="theme-color" content="#0C3643">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="css/app.css">
+</head><body class="no-ai">
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <div class="brand">RAWS SKT Prep</div>
+    <button class="nav" data-v="today"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>Today</button>
+    <button class="nav" data-v="read"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Read</button>
+    <button class="nav" data-v="practice"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg>Practice<span class="badge" id="dueBadge" hidden></span></button>
+    <button class="nav" data-v="progress"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>Progress</button>
+    <div class="rail-foot"><span data-sync></span></div>
+  </nav>
+  <main id="view" tabindex="-1"><section class="band deep"><h1>RAWS SKT Prep</h1><p class="muted" style="margin-top:8px">Loading your CDCs…</p></section></main>
+</div>
+<div class="selbar" id="selbar" hidden>
+  <button data-c="y" aria-label="Highlight yellow"><span class="dot y"></span></button><button data-c="g" aria-label="Highlight green"><span class="dot g"></span></button><button data-c="b" aria-label="Highlight blue"><span class="dot b"></span></button><button data-c="p" aria-label="Highlight pink"><span class="dot p"></span></button>
+  <button data-a="note">Note</button><button data-a="card">Card</button><button data-a="explain" class="ai-only">Explain</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/core.js"></script><script src="js/tutor.js"></script><script src="js/home.js"></script><script src="js/practice.js"></script><script src="js/read.js"></script><script src="js/app.js"></script>
+</body></html>

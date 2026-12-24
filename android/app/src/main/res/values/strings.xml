@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RAWS SKT Prep</string>
+    <string name="title_activity_main">RAWS SKT Prep</string>
+    <string name="package_name">com.rawssktprep.app</string>
+    <string name="custom_url_scheme">com.rawssktprep.app</string>
+</resources>

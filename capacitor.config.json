@@ -1,0 +1,25 @@
+{
+  "appId": "com.rawssktprep.app",
+  "appName": "RAWS SKT Prep",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0C3643"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0C3643"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0E3B4A",
+      "showSpinner": false
+    }
+  }
+}
