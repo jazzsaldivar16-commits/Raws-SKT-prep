@@ -1,0 +1,57 @@
+workflows:
+  ios-verify:
+    name: iOS Verify Build (No Certs Needed)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install dependencies and sync Capacitor iOS
+        script: |
+          npm ci
+          npx cap sync ios
+      - name: Build for iOS Simulator (unsigned compile check)
+        script: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  ios-testflight:
+    name: iOS Release & TestFlight Upload
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: rawssktprep
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.rawssktprep.app
+    scripts:
+      - name: Install dependencies and sync Capacitor iOS
+        script: |
+          npm ci
+          npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build signed IPA for App Store Connect
+        script: |
+          xcode-project build-ipa \
+            --project ios/App/App.xcodeproj \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
